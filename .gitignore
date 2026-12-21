@@ -237,3 +237,6 @@ runs/
 experiments/*
 !experiments/.gitkeep
 docs/papers/
+
+# Rapor (öğrenci bilgileri içerir; repoya alınmaz)
+docs/report/

@@ -26,7 +26,8 @@ Köşeli parantez: bootstrap %95 güven aralığı. Makalenin sonucu bu aralığ
 **karşılaştırılabilir**, hata dağılımı daha dardır. İki çalışmanın değerlendirdiği araç alt kümeleri
 birebir aynı değildir (makale 734 "geçerli" aracı raporlar; burada hız tahmini üretilen 779 araç).
 
-Uçtan uca hız (çözme + tespit + takip + hız + ihlal): RTX 5060 Ti üzerinde ~58 FPS (video 30,15 FPS).
+Uçtan uca hız (çözme + tespit + takip + hız + ihlal): RTX 5060 Ti üzerinde 51 FPS (video 30,15 FPS);
+ayrıntı için `experiments/ablation/fps.md`.
 
 **İhlal tespiti** (Set05, varsayımsal 50 km/h limit, 143 gerçek ihlalci): kesinlik ve duyarlılık %88,1.
 +2 km/h toleransla kesinlik %98,9, duyarlılık %64,3. Hatalı kararlar limite medyan 0,67 km/h uzaklıktaki
@@ -43,10 +44,12 @@ deneylerde 40–60 km/h limit taraması da kullanılır.
 | Ölçüm bölgesi yerine izin tamamı | %93,7 (std 2,67) |
 | Hız yöntemi: Savitzky–Golay / uç noktalar / ardışık fark medyanı | %95,8 / %93,5 / %82,7 |
 | Kare atlatma: 15 / 10 / 6 FPS | %95,6 / %96,5 / %91,6 |
-| İzleyici: ByteTrack (kapsam %91,6) | %95,3 |
+| İzleyici: ByteTrack (kapsam %91,6) / OC-SORT (std 1,54) | %95,3 / %95,5 |
+| Tespit modeli: YOLO11n / YOLO11m | %86,9 / %96,7 |
+| Giriş boyutu 960 yerine 640 | %94,3 |
 
-Tüm tablolar `tools/ablation.py` ile üretilir (`experiments/ablation/`). Model boyutu, çıkarım
-çözünürlüğü ve OC-SORT karşılaştırmaları ile aşama bazlı FPS ölçümü bu sürümde henüz tamamlanmamıştır.
+Tüm tablolar `tools/ablation.py` ile, aşama bazlı FPS tablosu `tools/benchmark_fps.py` ile üretilir
+(`experiments/ablation/`).
 
 Başlıca bulgular:
 
