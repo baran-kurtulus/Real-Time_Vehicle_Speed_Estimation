@@ -1,0 +1,27 @@
+# Varsayılan pipeline ayarları
+video:
+  fps: 30.15            # Luvizon vd. (2017), Bölüm VII-A — ham .h264 dosyasında FPS bilgisi yok
+detection:
+  model: yolo11s.pt
+  conf: 0.3
+  iou: 0.5
+  classes: [2, 3, 5, 7] # COCO: car, motorcycle, bus, truck
+  imgsz: 960
+  device: 0
+tracking:
+  tracker: config/trackers/botsort_static.yaml  # ilk 1800 karede en az parçalanma; alternatifler: bytetrack.yaml, ocsort.yaml
+  conf: 0.1                 # ByteTrack ikinci aşaması düşük skorlu kutulara da ihtiyaç duyar
+calibration: config/cameras/utfpr.yaml   # vehicle-dsm (Luvizon vd., MIT) şerit başına homografiler
+speed:
+  method: regression    # regression | endpoints | median_diff | savgol
+  zone: measure         # all | measure (lanes.xml ölçüm bölgeleri = döngü dedektörü bölgesi)
+  window_s: 1.0         # çevrim içi (ekranda gösterilen) tahmin penceresi
+  min_points: 8
+  border_margin_px: 8   # görüntü kenarına değen (kesik) kutular hız hesabına girmez
+  scale: 1.0            # genel düzeltme çarpanı; yalnız Set04 (ayar kümesi) üzerinde belirlenir
+  lane_scale: [1.046, 1.049, 1.023]  # şerit 1-3; Set04 ölçüm bölgesi medyan gt/tahmin oranı (Set05'e dokunulmadan)
+violations:
+  limit_kmh: 60         # sahadaki gerçek limit (Luvizon vd. 2017); deneylerde 50 ve 40-60 taraması da kullanılır
+  tolerance_kmh: 0      # sürücü lehine pay (ör. Brezilya 7 km/h); değerlendirmede 0 = saf limit
+  tolerance_pct: 0
+  confirm_frames: 5     # çevrim içi uyarı için ardışık aşım sayısı (histerezis)
