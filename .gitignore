@@ -221,3 +221,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Proje verileri (büyük video dosyaları)
+Datas/
+data/
+*.h264
+
+# Model ağırlıkları, deney çıktıları ve telifli makaleler
+models/*
+!models/.gitkeep
+*.pt
+*.onnx
+*.engine
+runs/
+experiments/*
+!experiments/.gitkeep
+docs/papers/
